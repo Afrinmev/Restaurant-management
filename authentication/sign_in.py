@@ -1,4 +1,5 @@
 import json
+import logging
 from validations.validator import check_email, check_password
 
 
@@ -22,18 +23,26 @@ def sign_in():
             users = json.load(file)
 
     except FileNotFoundError:
+        logging.exception("User file not found")
         print("No user registered yet")
         return None
 
     except json.JSONDecodeError:
+        logging.exception("Invalid JSON data in User.json")
         print("No user data found")
         return None
 
-    for user in users:
+    try:
+        for user in users:
 
-        if user["email"] == email and user.get("password") == password:
-            print("Login Successful!")
-            return user
+            if user["email"] == email and user.get("password") == password:
+                print("Login Successful!")
+                return user
 
-    print("Invalid email or password")
-    return None
+        print("Invalid email or password")
+        return None
+
+    except Exception:
+        logging.exception("Sign in error")
+        print("Something went wrong during sign in")
+        return None

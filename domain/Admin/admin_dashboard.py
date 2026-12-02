@@ -30,3 +30,20 @@ def admin_dashboard():
 
         else:
             print("Invalid choice!")
+
+
+# class myclass:
+#     def __init__(self,name,class_name,roll_no):
+#          self.name=name
+#          self.class_name=class_name
+#          self.roll_no=roll_no
+#     def student(self):
+#         print("name",self.name) 
+#         print("class_name",self.class_name) 
+#         print("roll_no",self.roll_no)
+
+# myclass=("name","class_name",1)
+
+# myclass.student
+
+ 

@@ -1,104 +1,119 @@
 import json
+import logging
 
 
 def inventory_management():
 
     while True:
 
-        print("\n===== INVENTORY MANAGEMENT =====")
-        print("1. View Inventory")
-        print("2. Add Inventory")
-        print("3. Update Inventory")
-        print("4. Delete Inventory")
-        print("5. Back")
+        try:
 
-        choice = input("Enter your choice: ")
+            print("\n===== INVENTORY MANAGEMENT =====")
+            print("1. View Inventory")
+            print("2. Add Inventory")
+            print("3. Update Inventory")
+            print("4. Delete Inventory")
+            print("5. Back")
 
-        if choice == "1":
+            choice = input("Enter your choice: ")
 
-            with open("database/Inventory.json", "r") as file:
-                inventory = json.load(file)
+            if choice == "1":
 
-            print(inventory)
+                with open("database/Inventory.json", "r") as file:
+                    inventory = json.load(file)
 
-        elif choice == "2":
+                print(inventory)
 
-            name = input("Enter item name: ")
-            quantity = input("Enter quantity: ")
+            elif choice == "2":
 
-            item = {
-                "name": name,
-                "quantity": quantity
-            }
+                name = input("Enter item name: ")
+                quantity = input("Enter quantity: ")
 
-            with open("database/Inventory.json", "r") as file:
-                inventory = json.load(file)
+                item = {
+                    "name": name,
+                    "quantity": quantity
+                }
 
-            inventory.append(item)
+                with open("database/Inventory.json", "r") as file:
+                    inventory = json.load(file)
 
-            with open("database/Inventory.json", "w") as file:
-                json.dump(inventory, file, indent=4)
-
-            print("Inventory added successfully!")
-
-        elif choice == "3":
-
-            name = input("Enter item name to update: ")
-
-            with open("database/Inventory.json", "r") as file:
-                inventory = json.load(file)
-
-            found = False
-
-            for item in inventory:
-
-                if item["name"] == name:
-
-                    quantity = input("Enter new quantity: ")
-
-                    item["quantity"] = quantity
-                    found = True
-                    break
-
-            if found:
+                inventory.append(item)
 
                 with open("database/Inventory.json", "w") as file:
                     json.dump(inventory, file, indent=4)
 
-                print("Inventory updated successfully!")
+                print("Inventory added successfully!")
+
+            elif choice == "3":
+
+                name = input("Enter item name to update: ")
+
+                with open("database/Inventory.json", "r") as file:
+                    inventory = json.load(file)
+
+                found = False
+
+                for item in inventory:
+
+                    if item["name"] == name:
+
+                        quantity = input("Enter new quantity: ")
+
+                        item["quantity"] = quantity
+                        found = True
+                        break
+
+                if found:
+
+                    with open("database/Inventory.json", "w") as file:
+                        json.dump(inventory, file, indent=4)
+
+                    print("Inventory updated successfully!")
+
+                else:
+                    print("Item not found!")
+
+            elif choice == "4":
+
+                name = input("Enter item name to delete: ")
+
+                with open("database/Inventory.json", "r") as file:
+                    inventory = json.load(file)
+
+                found = False
+
+                for item in inventory:
+
+                    if item["name"] == name:
+
+                        inventory.remove(item)
+                        found = True
+                        break
+
+                if found:
+
+                    with open("database/Inventory.json", "w") as file:
+                        json.dump(inventory, file, indent=4)
+
+                    print("Inventory deleted successfully!")
+
+                else:
+                    print("Item not found!")
+
+            elif choice == "5":
+                break
 
             else:
-                print("Item not found!")
+                print("Invalid choice!")
 
-        elif choice == "4":
+        except FileNotFoundError:
+            logging.exception("Inventory file not found")
+            print("Inventory file not found")
 
-            name = input("Enter item name to delete: ")
+        except json.JSONDecodeError:
+            logging.exception("Invalid JSON data in Inventory.json")
+            print("Inventory data is invalid")
 
-            with open("database/Inventory.json", "r") as file:
-                inventory = json.load(file)
-
-            found = False
-
-            for item in inventory:
-
-                if item["name"] == name:
-
-                    inventory.remove(item)
-                    found = True
-                    break
-
-            if found:
-
-                with open("database/Inventory.json", "w") as file:
-                    json.dump(inventory, file, indent=4)
-
-                print("Inventory deleted successfully!")
-
-            else:
-                print("Item not found!")
-
-        elif choice == "5":
-            break
-
-        else:
-            print("Invalid choice!")
+        except Exception:
+            logging.exception("Inventory management error")
+            print("Something went wrong in inventory management")
