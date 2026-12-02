@@ -1,0 +1,18 @@
+[
+    {
+        "name": "pizza",
+        "price": "200"
+    },
+    {
+        "name": "sandwich",
+        "price": "100"
+    },
+    {
+        "name": "icecream",
+        "price": "100"
+    },
+    {
+        "name": "pasta",
+        "price": "300"
+    }
+]

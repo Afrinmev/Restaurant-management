@@ -1,0 +1,37 @@
+[
+    {
+        "customer_name": "rahul",
+        "item_name": "burger",
+        "quantity": 2
+    },
+    {
+        "customer_name": "shifa",
+        "item_name": "french fries",
+        "quantity": 2
+    },
+    {
+        "customer_name": "shifa",
+        "item_name": "french fries",
+        "quantity": 2
+    },
+    {
+        "customer_name": "tannu",
+        "item_name": "pizza",
+        "quantity": 2
+    },
+    {
+        "customer_name": "aahil",
+        "item_name": "pasta",
+        "quantity": 1
+    },
+    {
+        "customer_name": "rahul",
+        "item_name": "pasta",
+        "quantity": 2
+    },
+    {
+        "customer_name": "farhan",
+        "item_name": "pizza",
+        "quantity": 2
+    }
+]

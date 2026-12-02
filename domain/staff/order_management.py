@@ -1,0 +1,87 @@
+import json
+
+
+def order_management():
+
+    while True:
+
+        print("\n===== ORDER MANAGEMENT =====")
+        print("1. View Menu")
+        print("2. Place Order")
+        print("3. View Orders")
+        print("4. Cancel Order")
+        print("5. Back")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+
+            with open("database/Menu.json", "r") as file:
+                menu = json.load(file)
+
+            for item in menu:
+                print(item)
+
+        elif choice == "2":
+
+            name = input("Enter customer name: ")
+            item_name = input("Enter food name: ")
+            quantity = int(input("Enter quantity: "))
+
+            with open("database/Order.json", "r") as file:
+                orders = json.load(file)
+
+            order = {
+                "customer_name": name,
+                "item_name": item_name,
+                "quantity": quantity
+            }
+
+            orders.append(order)
+
+            with open("database/Order.json", "w") as file:
+                json.dump(orders, file, indent=4)
+
+            print("Order placed successfully!")
+
+        elif choice == "3":
+
+            with open("database/Order.json", "r") as file:
+                orders = json.load(file)
+
+            for order in orders:
+                print(order)
+
+        elif choice == "4":
+
+            name = input("Enter customer name: ")
+            item_name = input("Enter food name to cancel: ")
+
+            with open("database/Order.json", "r") as file:
+                orders = json.load(file)
+
+            found = False
+
+            for order in orders:
+
+                if order["customer_name"] == name and order["item_name"] == item_name:
+
+                    orders.remove(order)
+                    found = True
+                    break
+
+            if found:
+
+                with open("database/Order.json", "w") as file:
+                    json.dump(orders, file, indent=4)
+
+                print("Order cancelled successfully!")
+
+            else:
+                print("Order not found!")
+
+        elif choice == "5":
+            break
+
+        else:
+            print("Invalid choice!")

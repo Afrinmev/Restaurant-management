@@ -1,0 +1,22 @@
+[
+    {
+        "table_number": "1",
+        "customer_name": "rahul",
+        "status": "Booked"
+    },
+    {
+        "table_number": "2",
+        "customer_name": "shifa",
+        "status": "Booked"
+    },
+    {
+        "table_number": "3",
+        "customer_name": "tannu",
+        "status": "Booked"
+    },
+    {
+        "table_number": "4",
+        "customer_name": "ayesha",
+        "status": "Booked"
+    }
+]
