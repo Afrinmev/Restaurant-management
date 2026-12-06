@@ -5,26 +5,11 @@ from validations.validator import check_name, check_email, check_password
 
 def sign_up():
 
-    print("\n===== SIGN UP =====")
+    print("\n===== STAFF SIGN UP =====")
 
     name = input("Enter your name: ")
     email = input("Enter your email: ")
     password = input("Enter your password: ")
-
-    print("1. Admin")
-    print("2. Staff")
-
-    choice = input("Select your role: ")
-
-    if choice == "1":
-        role = "admin"
-
-    elif choice == "2":
-        role = "staff"
-
-    else:
-        print("Invalid choice")
-        return
 
     if not check_name(name):
         print("Invalid name")
@@ -51,7 +36,7 @@ def sign_up():
             "name": name,
             "email": email,
             "password": password,
-            "role": role
+            "role": "staff"
         }
 
         users.append(user)
@@ -59,7 +44,7 @@ def sign_up():
         with open("database/User.json", "w") as file:
             json.dump(users, file, indent=4)
 
-        print("Sign Up Successful!")
+        print("Staff Sign Up Successful!")
 
     except FileNotFoundError:
         logging.exception("User file not found")

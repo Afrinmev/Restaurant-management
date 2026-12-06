@@ -22,30 +22,75 @@ def order_management():
                 with open("database/Menu.json", "r") as file:
                     menu = json.load(file)
 
+                print("\n" + "-" * 70)
+                print(f"{'Food Name':<25}{'Category':<15}{'Half Price':<15}{'Full Price':<15}")
+                print("-" * 70)
+
                 for item in menu:
-                    print(item)
+                    print(f"{item['name']:<25}{item['category']:<15}{item['half_price']:<15}{item['full_price']:<15}")
+
+                print("-" * 70)
 
             elif choice == "2":
 
                 name = input("Enter customer name: ")
                 item_name = input("Enter food name: ")
-                quantity = int(input("Enter quantity: "))
 
-                with open("database/Order.json", "r") as file:
-                    orders = json.load(file)
+                with open("database/Menu.json", "r") as file:
+                    menu = json.load(file)
 
-                order = {
-                    "customer_name": name,
-                    "item_name": item_name,
-                    "quantity": quantity
-                }
+                found = False
 
-                orders.append(order)
+                for item in menu:
 
-                with open("database/Order.json", "w") as file:
-                    json.dump(orders, file, indent=4)
+                    if item["name"] == item_name:
 
-                print("Order placed successfully!")
+                        found = True
+
+                        print("1. Half")
+                        print("2. Full")
+
+                        size_choice = input("Select size: ")
+
+                        if size_choice == "1":
+                            size = "Half"
+                            price = item["half_price"]
+
+                        elif size_choice == "2":
+                            size = "Full"
+                            price = item["full_price"]
+
+                        else:
+                            print("Invalid size!")
+                            break
+
+                        quantity = int(input("Enter quantity: "))
+
+                        if quantity <= 0:
+                            print("Quantity must be greater than zero!")
+                            break
+
+                        order = {
+                            "customer_name": name,
+                            "item_name": item_name,
+                            "size": size,
+                            "quantity": quantity,
+                            "price": price
+                        }
+
+                        with open("database/Order.json", "r") as file:
+                            orders = json.load(file)
+
+                        orders.append(order)
+
+                        with open("database/Order.json", "w") as file:
+                            json.dump(orders, file, indent=4)
+
+                        print("Order placed successfully!")
+                        break
+
+                if not found:
+                    print("Food item not found!")
 
             elif choice == "3":
 
@@ -94,7 +139,7 @@ def order_management():
             print("Required file not found")
 
         except json.JSONDecodeError:
-            logging.exception("Invalid JSON data in Menu or Order file")
+            logging.exception("Invalid JSON data")
             print("File data is invalid")
 
         except ValueError:

@@ -22,12 +22,23 @@ def inventory_management():
                 with open("database/Inventory.json", "r") as file:
                     inventory = json.load(file)
 
-                print(inventory)
+                print("\n" + "-" * 45)
+                print(f"{'Item Name':<25}{'Quantity':<15}")
+                print("-" * 45)
+
+                for item in inventory:
+                    print(f"{item['name']:<25}{item['quantity']:<15}")
+
+                print("-" * 45)
 
             elif choice == "2":
 
                 name = input("Enter item name: ")
-                quantity = input("Enter quantity: ")
+                quantity = int(input("Enter quantity: "))
+
+                if quantity <= 0:
+                    print("Quantity must be greater than zero!")
+                    continue
 
                 item = {
                     "name": name,
@@ -57,7 +68,11 @@ def inventory_management():
 
                     if item["name"] == name:
 
-                        quantity = input("Enter new quantity: ")
+                        quantity = int(input("Enter new quantity: "))
+
+                        if quantity < 0:
+                            print("Quantity cannot be negative!")
+                            break
 
                         item["quantity"] = quantity
                         found = True
@@ -71,7 +86,7 @@ def inventory_management():
                     print("Inventory updated successfully!")
 
                 else:
-                    print("Item not found!")
+                    print("Item not found or invalid quantity!")
 
             elif choice == "4":
 
@@ -113,6 +128,10 @@ def inventory_management():
         except json.JSONDecodeError:
             logging.exception("Invalid JSON data in Inventory.json")
             print("Inventory data is invalid")
+
+        except ValueError:
+            logging.exception("Invalid quantity entered")
+            print("Please enter a valid number")
 
         except Exception:
             logging.exception("Inventory management error")

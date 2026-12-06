@@ -14,7 +14,24 @@ def check_email(email):
     if not email:
         return False
 
-    if "@" not in email or "." not in email:
+    if email.count("@") != 1:
+        return False
+
+    if not email.endswith("@gmail.com"):
+        return False
+
+    username = email[:-10]
+
+    if not username:
+        return False
+
+    if username.startswith(".") or username.endswith("."):
+        return False
+
+    if ".." in username:
+        return False
+
+    if not username.replace(".", "").replace("_", "").replace("-", "").isalnum():
         return False
 
     return True

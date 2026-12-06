@@ -1,38 +1,14 @@
 [
     {
-        "name": "afrin",
+        "name": "Afrin",
         "email": "afrin@gmail.com",
-        "password": "123456",
+        "password": "afrin123",
         "role": "admin"
     },
     {
-        "name": "sara",
-        "email": "sara@gmail.com",
-        "password": "123456",
-        "role": "staff"
-    },
-    {
-        "name": "ikra",
-        "email": "ikra@gmail.com",
-        "password": "123456",
-        "role": "admin"
-    },
-    {
-        "name": "jasmeen",
-        "email": "jasmeen@gmail.com",
-        "password": "123456",
-        "role": "staff"
-    },
-    {
-        "name": "afrin",
-        "email": "afrinmev@gmail.com",
-        "password": "123456",
-        "role": "admin"
-    },
-    {
-        "name": "sahil",
-        "email": "sahil@gmail.com",
-        "password": "123456",
+        "name": "ali",
+        "email": "ali@gmail.com",
+        "password": "ali123",
         "role": "staff"
     }
 ]

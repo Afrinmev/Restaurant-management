@@ -9,28 +9,31 @@ def main_menu():
     while True:
 
         print("\n===== RESTAURANT MANAGEMENT SYSTEM =====")
-        print("1. Sign Up")
-        print("2. Sign In")
-        print("3. Exit")
+        print("1. Admin Login")
+        print("2. Staff Sign Up")
+        print("3. Staff Login")
+        print("4. Exit")
 
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            sign_up()
 
-        elif choice == "2":
-
-            user = sign_in()
+            user = sign_in("admin")
 
             if user is not None:
+                admin_dashboard()
 
-                if user["role"] == "admin":
-                    admin_dashboard()
-
-                elif user["role"] == "staff":
-                    staff_dashboard()
+        elif choice == "2":
+            sign_up()
 
         elif choice == "3":
+
+            user = sign_in("staff")
+
+            if user is not None:
+                staff_dashboard()
+
+        elif choice == "4":
             print("Thank you!")
             break
 

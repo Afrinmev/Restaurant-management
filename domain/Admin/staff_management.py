@@ -23,9 +23,16 @@ def staff_management():
                 with open("database/User.json", "r") as file:
                     users = json.load(file)
 
+                print("\n" + "-" * 60)
+                print(f"{'Name':<20}{'Email':<40}")
+                print("-" * 60)
+
                 for user in users:
+
                     if user["role"] == "staff":
-                        print(user)
+                        print(f"{user['name']:<20}{user['email']:<40}")
+
+                print("-" * 60)
 
             elif choice == "2":
 
@@ -49,11 +56,13 @@ def staff_management():
                     users = json.load(file)
 
                 for user in users:
+
                     if user["email"] == email:
                         print("Email already registered")
                         break
 
                 else:
+
                     staff = {
                         "name": name,
                         "email": email,
@@ -100,6 +109,7 @@ def staff_management():
                         duplicate = False
 
                         for other in users:
+
                             if other["email"] == new_email and other != user:
                                 duplicate = True
                                 break

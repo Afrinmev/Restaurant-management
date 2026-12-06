@@ -1,18 +1,62 @@
 [
     {
-        "name": "rice",
-        "quantity": "10"
+        "name": "Rice",
+        "quantity": 20
     },
     {
-        "name": "flour2",
-        "quantity": "4"
+        "name": "Wheat Flour",
+        "quantity": 15
     },
     {
-        "name": "pluses",
-        "quantity": "10"
+        "name": "Potato",
+        "quantity": 10
     },
     {
-        "name": "peas",
-        "quantity": "5"
+        "name": "Onion",
+        "quantity": 10
+    },
+    {
+        "name": "Tomato",
+        "quantity": 8
+    },
+    {
+        "name": "Paneer",
+        "quantity": 5
+    },
+    {
+        "name": "Cooking Oil",
+        "quantity": 10
+    },
+    {
+        "name": "Butter",
+        "quantity": 5
+    },
+    {
+        "name": "Cheese",
+        "quantity": 4
+    },
+    {
+        "name": "Capsicum",
+        "quantity": 5
+    },
+    {
+        "name": "Green Chilli",
+        "quantity": 2
+    },
+    {
+        "name": "Sugar",
+        "quantity": 5
+    },
+    {
+        "name": "Salt",
+        "quantity": 3
+    },
+    {
+        "name": "Maida",
+        "quantity": 10
+    },
+    {
+        "name": "Curd",
+        "quantity": 5
     }
 ]

@@ -1,18 +1,74 @@
 [
     {
-        "name": "pizza",
-        "price": "200"
+        "name": "Poha",
+        "category": "Breakfast",
+        "half_price": 30,
+        "full_price": 50
     },
     {
-        "name": "sandwich",
-        "price": "100"
+        "name": "Idli",
+        "category": "Breakfast",
+        "half_price": 40,
+        "full_price": 70
     },
     {
-        "name": "icecream",
-        "price": "100"
+        "name": "Sandwich",
+        "category": "Breakfast",
+        "half_price": 40,
+        "full_price": 70
     },
     {
-        "name": "pasta",
-        "price": "300"
+        "name": "Paratha",
+        "category": "Breakfast",
+        "half_price": 30,
+        "full_price": 60
+    },
+    {
+        "name": "Burger",
+        "category": "Lunch",
+        "half_price": 60,
+        "full_price": 100
+    },
+    {
+        "name": "Pizza",
+        "category": "Lunch",
+        "half_price": 100,
+        "full_price": 180
+    },
+    {
+        "name": "Veg Thali",
+        "category": "Lunch",
+        "half_price": 80,
+        "full_price": 140
+    },
+    {
+        "name": "Paneer Roll",
+        "category": "Lunch",
+        "half_price": 50,
+        "full_price": 90
+    },
+    {
+        "name": "Biryani",
+        "category": "Dinner",
+        "half_price": 100,
+        "full_price": 180
+    },
+    {
+        "name": "Fried Rice",
+        "category": "Dinner",
+        "half_price": 60,
+        "full_price": 110
+    },
+    {
+        "name": "Paneer Butter Masala",
+        "category": "Dinner",
+        "half_price": 90,
+        "full_price": 160
+    },
+    {
+        "name": "Dal Tadka",
+        "category": "Dinner",
+        "half_price": 50,
+        "full_price": 90
     }
 ]

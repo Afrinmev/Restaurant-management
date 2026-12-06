@@ -19,6 +19,10 @@ def billing():
         total = 0
         found = False
 
+        print("\n" + "-" * 65)
+        print(f"{'Food':<20}{'Size':<10}{'Qty':<10}{'Price':<10}{'Amount':<10}")
+        print("-" * 65)
+
         for order in orders:
 
             if order["customer_name"] == customer_name:
@@ -27,16 +31,22 @@ def billing():
 
                     if item["name"] == order["item_name"]:
 
-                        price = float(item["price"])
+                        if order["size"] == "Half":
+                            price = float(item["half_price"])
+
+                        else:
+                            price = float(item["full_price"])
+
                         quantity = int(order["quantity"])
 
                         amount = price * quantity
+
                         total = total + amount
                         found = True
 
-                        print(item["name"], quantity, amount)
+                        print(f"{item['name']:<20}{order['size']:<10}{quantity:<10}{price:<10}{amount:<10}")
 
-        print("----------------------")
+        print("-" * 65)
 
         if found:
             print("Total Bill:", total)
@@ -44,7 +54,7 @@ def billing():
         else:
             print("No order found for this customer!")
 
-        print("----------------------")
+        print("-" * 65)
 
     except FileNotFoundError:
         logging.exception("Order or Menu file not found")
